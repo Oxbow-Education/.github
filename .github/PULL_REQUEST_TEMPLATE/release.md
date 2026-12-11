@@ -3,8 +3,11 @@
   Open with this template via:  ?template=release.md&expand=1
   Example: https://github.com/Oxbow-Education/<repo>/compare/main...release/YYYY-MM-DD?template=release.md&expand=1
 
-  This is NOT where code review happens — every change here was already reviewed
-  when its PR merged into `development` (or `epic/*`). This PR is a manifest + go/no-go gate + rollback plan.
+  Every change here was already reviewed when its PR merged into `development` (or `epic/*`).
+  This PR is a manifest + go/no-go gate + rollback plan, and it gets one more code review
+  (`/code-review:review <PR URL>`, never `--fix`) as a last check on the combined diff.
+  A release branch never takes a fix: a confirmed Important finding or a failing check closes
+  this PR, the fix lands on `development`, and the release is recut.
 
   ⚠️ MERGE METHOD: "Create a merge commit" (`gh pr merge --merge`) — NEVER Squash, NEVER Rebase.
   Both `development` and `main` are long-lived branches; squashing or rebasing makes
