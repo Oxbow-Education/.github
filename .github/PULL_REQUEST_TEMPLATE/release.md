@@ -6,8 +6,11 @@
   Every change here was already reviewed when its PR merged into `development` (or `epic/*`).
   This PR is a manifest + go/no-go gate + rollback plan, and it gets one more code review
   (`/code-review:review <PR URL>`, never `--fix`) as a last check on the combined diff.
-  A release branch never takes a fix: a confirmed Important finding or a failing check closes
-  this PR, the fix lands on `development`, and the release is recut.
+  A release branch never takes a fix: a confirmed Important finding, or a test, lint or build
+  failure that fails again after one rerun of the failed jobs, closes this PR, the fix lands on
+  `development`, and the release is recut. A runner failure (killed, out of memory or disk) is
+  reported, not recut. Merging `origin/main` into the release branch to pick up a production
+  hotfix is not a fix and keeps the PR open.
 
   ⚠️ MERGE METHOD: "Create a merge commit" (`gh pr merge --merge`) — NEVER Squash, NEVER Rebase.
   Both `development` and `main` are long-lived branches; squashing or rebasing makes
@@ -54,6 +57,7 @@
 - [ ] Release branch and `development` CI are green (lint, typecheck, unit/contract/e2e tests, build)
 - [ ] Staging (`development`) verified and smoke-tested per [`docs/deployment.md`](../blob/HEAD/docs/deployment.md)
 - [ ] Every bundled PR was already reviewed and merged into `development`
+- [ ] `/code-review:review` ran on this PR (without `--fix`) and no Important finding is open
 - [ ] Database migrations applied to production before merge (if applicable, in the required order per `docs/deployment.md`)
 - [ ] Production env vars / secrets verified in Coolify / 1Password
 - [ ] Rollback target noted (previous `vYYYY.MM.DD` tag / commit SHA on `main`)
